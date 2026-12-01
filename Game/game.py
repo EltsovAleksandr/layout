@@ -10,11 +10,16 @@ class Character (ABC):
 
 	@abstractmethod
 	def attac (self, target):
+    super().__init__
 		pass
 
 	@abstractmethod
 	def take_damage (self, amount):
-		self.hp -= amount
+        super(self).__init__()
+        if self.hp - amount > 0:
+		 self.hp -= amount
+        else:
+            print("Вас убили")
 
 	# добавить проверку на отрицательные числа иначе убит
 
