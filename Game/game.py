@@ -31,7 +31,6 @@ class Character(ABC):
         if amount > 0:
             self.hp -= amount
 
-
     @property
     def hp(self):
         return self._hp
@@ -218,26 +217,26 @@ def can_cast(char):
 
 
 # Полиморфный бой
-# fighters = [
-# 	Warrior ("Бьорн", 100),
-# 	Mage ("Гэндальф", 70, 100),
-# 	Paladin ("Артур", 120, 60),
-# 	BattleMage ("Элен", 90, 80),
-# ]
+fighters = [
+    Warrior("Бьорн", 100),
+    Mage("Гэндальф", 70, 100),
+    Paladin("Артур", 120, 60),
+    BattleMage("Элен", 90, 80),
+]
 
-# for name in fighters:
-# 	print(f'{name.name}: {can_cast(name)}')
-
-
-# for a in fighters:
-# 	for b in fighters:
-# 		if a is not b and a.is_alive() and b.is_alive():
-# 			a.attack (b)
+for name in fighters:
+    print(f"{name.name}: {can_cast(name)}")
 
 
-# status = [f'{i.name}: {"Жив"  if i.is_alive() else "Мертв"}' for i in fighters]
-# print(*status, sep=", ")
+for a in fighters:
+    for b in fighters:
+        if a is not b and a.is_alive() and b.is_alive():
+            a.attack(b)
 
 
-# for name in fighters:
-# 	print(name)
+status = [f'{i.name}: {"Жив"  if i.is_alive() else "Мертв"}' for i in fighters]
+print(*status, sep=", ")
+
+
+for name in fighters:
+    print(name)
